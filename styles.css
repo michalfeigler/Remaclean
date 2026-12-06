@@ -306,7 +306,7 @@ p  { margin: 0 0 var(--s-4) 0; }
   display: flex;
   gap: var(--s-4);
   flex-wrap: wrap;
-  margin-bottom: var(--s-7);  /* breathing room before stats strip */
+  margin-bottom: var(--s-5);  /* gap above the stats strip, which follows in the flow */
 }
 
 /* Hero stats strip */
@@ -593,6 +593,8 @@ p  { margin: 0 0 var(--s-4) 0; }
   color: var(--rtt-dark-gray);
 }
 .compare-table td:last-child { border-right: 0; }
+/* A qualifier under a figure ("briefly 120") takes its own line, so it never widens the column. */
+.compare-table .cell-note { display: block; font-size: 0.85em; }
 .compare-table tbody tr:nth-child(even) td { background: #fafafa; }
 .compare-table tbody tr:hover td { background: #fff5f5; }
 .compare-table .cell-type { color: var(--rtt-black); white-space: nowrap; }
