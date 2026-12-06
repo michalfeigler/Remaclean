@@ -245,7 +245,15 @@ p  { margin: 0 0 var(--s-4) 0; }
   overflow: hidden;
   min-height: 86vh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+}
+/* The text block takes the height above the stats strip and centres in it.
+   The strip is part of the flow, so it can never cover the text or buttons. */
+.hero > .container {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .hero__media {
   position: absolute;
@@ -271,7 +279,7 @@ p  { margin: 0 0 var(--s-4) 0; }
 .hero__content {
   position: relative;
   z-index: 2;
-  padding: var(--s-9) 0;
+  padding: var(--s-9) 0 0;  /* bottom gap to the strip comes from .hero__cta-row */
   max-width: 760px;
   /* sits inside .container — left-aligned within the 1200 px content column */
 }
@@ -303,8 +311,7 @@ p  { margin: 0 0 var(--s-4) 0; }
 
 /* Hero stats strip */
 .hero__stats {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
+  position: relative;
   z-index: 3;
   background: rgba(26,26,24,.92);
   border-top: 1px solid rgba(255,255,255,.08);
@@ -1118,7 +1125,7 @@ p  { margin: 0 0 var(--s-4) 0; }
   .footer__top { grid-template-columns: 1fr; gap: var(--s-5); }
   .form__row { grid-template-columns: 1fr; }
   .hero { min-height: 78vh; }
-  .hero__content { padding: var(--s-7) 0; }
+  .hero__content { padding: var(--s-7) 0 0; }
   .form { padding: var(--s-5); }
 }
 
